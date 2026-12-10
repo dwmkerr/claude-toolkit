@@ -336,6 +336,7 @@ Opinionated plugin with my personal workflows and conventions. You're welcome to
 - Configures squash merges only, branch protection
 - Enables GitHub Actions to create PRs
 - Adds MIT license and basic README
+- Keeps the repo root short so the README shows near the top on GitHub
 
 This skill runs as a subagent (`context: fork`) as only the final output is needed for the current agent.
 

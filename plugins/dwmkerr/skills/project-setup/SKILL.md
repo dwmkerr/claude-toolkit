@@ -19,6 +19,24 @@ Create a new GitHub repository with standard dwmkerr project configuration.
 6. **MIT License**
 7. **Basic README** with intro and quickstart
 8. **Sponsor badge and funding metadata** - `.github/FUNDING.yml`, a "thanks | donate" badge in the README, and a `funding` field in `package.json` when present
+9. **Short repo root** - source and tooling files in subfolders, so the README shows near the top of the GitHub page
+
+## Keep the Repo Root Short
+
+GitHub lists every root folder and file above the README, so each root entry pushes the README further down the page. Keep the root to what tools require there:
+
+| File | Where | Why |
+|---|---|---|
+| `README.md`, `LICENSE`, `.gitignore` | root | GitHub only detects the licence in the root. |
+| Build entry point (`Makefile`, `package.json`, `go.mod`) | root | `make install` or `npm install` from a fresh clone should just work. |
+| `AGENTS.md` | root | Codex only reads it from the root. Make this the real agent instructions file. |
+| `CLAUDE.md` | `.claude/CLAUDE.md`, containing `@AGENTS.md` | Claude Code reads `.claude/CLAUDE.md` and the import avoids duplicating `AGENTS.md`. |
+| Source code | a subfolder (`src/`, `app/`, or the language's convention) | |
+| Release Please config, manifest | `.github/` | Pass the paths to the action with `config-file` and `manifest-file`. |
+| `CHANGELOG.md` | `docs/CHANGELOG.md` | Set `changelog-path` in the Release Please config. |
+| `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | `.github/` | GitHub finds these community files in `.github/`. |
+
+Language conventions win where a tool insists on the root (for example `Cargo.toml` or `pyproject.toml`).
 
 ## Setup Process
 
@@ -171,7 +189,7 @@ If the README uses a `<p align="center">` header block instead of a plain badge 
 
 Release Please automates version bumps and changelogs from conventional commits. Skip this step if the project doesn't need automated releases.
 
-Create `release-please-config.json`. Adjust `release-type` to match the project (common values: `node`, `python`, `go`, `simple`):
+Put both files in `.github/` to keep the root short. Create `.github/release-please-config.json`. Adjust `release-type` to match the project (common values: `node`, `python`, `go`, `simple`):
 
 ```json
 {
@@ -181,13 +199,14 @@ Create `release-please-config.json`. Adjust `release-type` to match the project 
     ".": {
       "release-type": "node",
       "bump-minor-pre-major": true,
-      "bump-patch-for-minor-pre-major": true
+      "bump-patch-for-minor-pre-major": true,
+      "changelog-path": "docs/CHANGELOG.md"
     }
   }
 }
 ```
 
-Create `.release-please-manifest.json`:
+Create `.github/.release-please-manifest.json`:
 
 ```json
 {
@@ -204,12 +223,21 @@ Both flags are required to stay in the 0.1.x line. Without `bump-patch-for-minor
 
 If the project has a version file (e.g. `package.json`), set its version to `0.1.0` to match the manifest.
 
+Point the workflow at the moved files:
+
+```yaml
+- uses: googleapis/release-please-action@v4
+  with:
+    config-file: .github/release-please-config.json
+    manifest-file: .github/.release-please-manifest.json
+```
+
 ### 8. Initial Commit
 
 ```bash
 git add LICENSE README.md .github/FUNDING.yml
 # Include release-please files only if step 7 was done
-git add release-please-config.json .release-please-manifest.json 2>/dev/null || true
+git add .github/release-please-config.json .github/.release-please-manifest.json 2>/dev/null || true
 git commit -m "chore: initial project setup"
 git push -u origin main
 ```

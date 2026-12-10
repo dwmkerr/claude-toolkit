@@ -1,0 +1,15 @@
+skill: dwmkerr:project-setup
+model: haiku
+
+tests:
+  - id: create-project
+    prompt: "Create a new project called config-validator"
+    should_trigger: true
+
+  - id: set-up-repo
+    prompt: "Set up a new GitHub repo for my CLI tool"
+    should_trigger: true
+
+  - id: unrelated-bug-fix
+    prompt: "Fix the failing test in the auth module"
+    should_trigger: false
