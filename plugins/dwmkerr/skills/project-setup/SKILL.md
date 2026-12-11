@@ -30,7 +30,7 @@ GitHub lists every root folder and file above the README, so each root entry pus
 | `README.md`, `LICENSE`, `.gitignore` | root | GitHub only detects the licence in the root. |
 | Build entry point (`Makefile`, `package.json`, `go.mod`) | root | `make install` or `npm install` from a fresh clone should just work. |
 | `AGENTS.md` | root | Codex only reads it from the root. Make this the real agent instructions file. |
-| `CLAUDE.md` | `.claude/CLAUDE.md`, containing `@AGENTS.md` | Claude Code reads `.claude/CLAUDE.md` and the import avoids duplicating `AGENTS.md`. |
+| `CLAUDE.md` | `.claude/CLAUDE.md`, containing `@../AGENTS.md` | Claude Code reads `.claude/CLAUDE.md` and the import avoids duplicating `AGENTS.md`. Imports resolve from the importing file's folder, so `@AGENTS.md` would look for `.claude/AGENTS.md` and load nothing. |
 | Source code | a subfolder (`src/`, `app/`, or the language's convention) | |
 | Release Please config, manifest | `.github/` | Pass the paths to the action with `config-file` and `manifest-file`. |
 | `CHANGELOG.md` | `docs/CHANGELOG.md` | Set `changelog-path` in the Release Please config. |
