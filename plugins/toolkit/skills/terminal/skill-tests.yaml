@@ -1,0 +1,19 @@
+skill: toolkit:terminal
+model: haiku
+
+tests:
+  - id: answers-scroll-off
+    prompt: "Your answers keep scrolling off the top of my terminal, keep them on one screen"
+    should_trigger: true
+
+  - id: fit-terminal
+    prompt: "That was too long for my terminal pane, make it fit"
+    should_trigger: true
+
+  - id: negative-terminal-colors
+    prompt: "Change my terminal colour scheme to solarized"
+    should_trigger: false
+
+  - id: negative-summarise-file
+    prompt: "Summarise this README for me"
+    should_trigger: false

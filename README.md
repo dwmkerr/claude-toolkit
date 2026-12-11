@@ -23,7 +23,7 @@ Note that the `npx skills` installation method installs all skills. Use `--skill
 
 ## Skills
 
-A quick summary of everything in the toolkit, grouped by what it's for (most broadly useful first). 28 in total - 21 skills, 6 commands, and 1 agent.
+A quick summary of everything in the toolkit, grouped by what it's for (most broadly useful first). 29 in total - 22 skills, 6 commands, and 1 agent.
 
 | Name | Plugin | What it does |
 |------|--------|-------------|
@@ -35,6 +35,7 @@ A quick summary of everything in the toolkit, grouped by what it's for (most bro
 | [slides](https://github.com/dwmkerr/slides) | standalone | Create, present, and collaboratively edit hand-built HTML slide decks |
 | **Agent use** | | |
 | [learn-and-improve](#learn-and-improve) | toolkit | Review a session and improve skills, config, and settings for next time |
+| [terminal](#terminal) | toolkit | Keep answers short enough to fit on one terminal screen |
 | [/toolkit:agent-history](#toolkitagent-history) | toolkit | Command - list the agents spawned in a session |
 | [/toolkit:skill-history](#toolkitskill-history) | toolkit | Command - show which skills were invoked, to spot missed ones |
 | [/toolkit:vfast](#toolkitvfast-and-toolkitvvfast) | toolkit | Command - run a request on Sonnet |
@@ -266,6 +267,16 @@ After running this example, you'll have a statusline similar to the below:
 - Domain-neutral — works for code bugs, broken appliances, dropped sales, failing processes
 - Shows its full working (problem, evidence, hypotheses, root cause, confidence) so you can debug the reasoning
 - Invoke explicitly with "solve problem" or `/solve-problem`
+
+#### `terminal`
+
+> Your answers keep scrolling off the top of my terminal
+
+- Reads the pane size from tmux, then `stty`, `tput` and `$COLUMNS`/`$LINES`
+- Rewrites the previous answer to fit, with room left for your reply
+- Keeps every later answer in the session within the same budget
+- Cuts filler first, then drops headings, nested bullets and wide tables; offers the rest when an answer cannot fit
+- Set `TERM_SIZE_RESERVE` to change the rows kept free (default 12)
 
 ### Agents
 
