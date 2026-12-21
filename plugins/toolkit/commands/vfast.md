@@ -1,7 +1,7 @@
 ---
-description: Run a request on Sonnet, faster and cheaper than Opus, e.g. /toolkit:vfast check open bugs
+description: Run a request at medium effort on the current model (keeps prompt cache warm), e.g. /toolkit:vfast check open bugs
 argument-hint: <request>
-model: sonnet
+effort: medium
 ---
 
 # Very Fast

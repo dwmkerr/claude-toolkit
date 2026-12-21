@@ -24,7 +24,7 @@ Why a queue and not a direct save: the rendered page is rarely the source. Text 
 |---|---|
 | Static HTML file, visual, one-off page | **Static**: `references/live_edit_server.py` serves the page with the script injected |
 | App with a dev server (Next.js, Vite, etc.) | **App**: add a dev-only API route and mount the overlay in dev builds |
-| Standalone file the user keeps, no agent loop | **Download**: `E` to edit, `Cmd+S` downloads the edited HTML (see `dwmkerr:slides` conference mode) |
+| Standalone file the user keeps, no agent loop | **Download**: `E` to edit, `Cmd+S` downloads the edited HTML (see the standalone [slides](https://github.com/dwmkerr/slides) skill) |
 
 Default to **Static** unless the project already has a dev server.
 

@@ -1,7 +1,7 @@
 ---
-description: Run a request on Haiku, the fastest and cheapest model, e.g. /toolkit:vvfast check open bugs
+description: Run a request at low effort on the current model (keeps prompt cache warm), e.g. /toolkit:vvfast check open bugs
 argument-hint: <request>
-model: haiku
+effort: low
 ---
 
 # Very Very Fast
