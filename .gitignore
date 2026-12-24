@@ -9,3 +9,8 @@ Thumbs.db
 scratch/
 *.tmp
 *.log
+
+# Local skill installs (npx skills)
+.agents/
+skills-lock.json
+.claude/skills/

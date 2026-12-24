@@ -23,7 +23,7 @@ Note that the `npx skills` installation method installs all skills. Use `--skill
 
 ## Skills
 
-A quick summary of everything in the toolkit, grouped by what it's for (most broadly useful first). 28 in total - 21 skills, 6 commands, and 1 agent.
+A quick summary of everything in the toolkit, grouped by what it's for (most broadly useful first). 29 in total - 22 skills, 6 commands, and 1 agent.
 
 | Name | Plugin | What it does |
 |------|--------|-------------|
@@ -37,8 +37,8 @@ A quick summary of everything in the toolkit, grouped by what it's for (most bro
 | [learn-and-improve](#learn-and-improve) | toolkit | Review a session and improve skills, config, and settings for next time |
 | [/toolkit:agent-history](#toolkitagent-history) | toolkit | Command - list the agents spawned in a session |
 | [/toolkit:skill-history](#toolkitskill-history) | toolkit | Command - show which skills were invoked, to spot missed ones |
-| [/toolkit:vfast](#toolkitvfast-and-toolkitvvfast) | toolkit | Command - run a request on Sonnet |
-| [/toolkit:vvfast](#toolkitvfast-and-toolkitvvfast) | toolkit | Command - run a request on Haiku |
+| [/toolkit:vfast](#toolkitvfast-and-toolkitvvfast) | toolkit | Command - run a request at medium effort |
+| [/toolkit:vvfast](#toolkitvfast-and-toolkitvvfast) | toolkit | Command - run a request at low effort |
 | **Software engineering** | | |
 | [shell-script-development](#shell-script-development) | toolkit | Write bash scripts with safe options and color output |
 | [editable-html](#editable-html) | toolkit | Edit page copy in the browser while the agent applies it to source |
@@ -60,6 +60,7 @@ A quick summary of everything in the toolkit, grouped by what it's for (most bro
 | **Personal workflow** | | |
 | [my-repos](#my-repos) | dwmkerr | Locate and work with dwmkerr's repositories |
 | [pdf-sign](#pdf-sign) | dwmkerr | Sign PDF forms with a signature image - checkboxes, dates, and fields |
+| [rotating-github-oauth-secrets](#rotating-github-oauth-secrets) | dwmkerr | Rotate Claude Code OAuth secrets across existing GitHub repositories |
 | [/dwmkerr:next](#dwmkerrnext) | dwmkerr | Command - suggest what to work on next, or wrap up a session |
 
 ## The `toolkit` Plugin
@@ -79,8 +80,8 @@ This plugin is general purpose and should be useful for anyone.
 
 > /toolkit:vvfast check open bugs
 
-- `vfast` runs the request on Sonnet, `vvfast` on Haiku, via `model:` frontmatter
-- Applies to that one request only; the session model is unchanged
+- `vfast` runs the request at medium effort, `vvfast` at low effort, via `effort:` frontmatter
+- Stays on the session model so the prompt cache stays warm; switching models re-reads the whole context, which is slow in long sessions
 - Use for quick lookups, triage, and simple edits
 - For full Opus quality with faster output, use the built-in `/fast` (fast mode) instead
 
@@ -341,6 +342,16 @@ Opinionated plugin with my personal workflows and conventions. You're welcome to
 This skill runs as a subagent (`context: fork`) as only the final output is needed for the current agent.
 
 ![Screenshot of the Project Setup skill](./docs/project-setup/project-setup-skill-screenshot.png)
+
+#### `rotating-github-oauth-secrets`
+
+> Rotate CLAUDE_CODE_OAUTH_TOKEN across my GitHub repos that already use it
+
+- Audits all non-archived repositories owned by the selected GitHub account
+- Updates only repositories where the exact Actions secret already exists
+- Reads the replacement token from an environment variable, macOS Keychain, or hidden prompt
+- Defaults to a read-only audit and requires explicit apply confirmation
+- Never retrieves, logs, or passes secret values on the command line
 
 #### [`slides`](https://github.com/dwmkerr/slides)
 

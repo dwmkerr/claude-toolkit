@@ -1,0 +1,27 @@
+skill: dwmkerr:rotating-github-oauth-secrets
+model: haiku
+
+tests:
+  - id: rotate-oauth-secret
+    prompt: "Rotate CLAUDE_CODE_OAUTH_TOKEN across all of my GitHub repos that already use it"
+    should_trigger: true
+
+  - id: audit-oauth-secret
+    prompt: "Which of my repositories have the Claude Code OAuth Actions secret configured?"
+    should_trigger: true
+
+  - id: fan-out-token
+    prompt: "Fan out my new Claude OAuth token to the dwmkerr repos that contain the existing secret"
+    should_trigger: true
+
+  - id: negative-general-repos
+    prompt: "List my open source GitHub repositories"
+    should_trigger: false
+
+  - id: negative-claude-login
+    prompt: "Help me log into Claude Code on this laptop"
+    should_trigger: false
+
+  - id: negative-generic-secret
+    prompt: "Add a DATABASE_URL secret to this repository"
+    should_trigger: false

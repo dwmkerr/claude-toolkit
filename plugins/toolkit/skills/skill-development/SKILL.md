@@ -52,6 +52,43 @@ skill-name/
     └── examples/
 ```
 
+## Cross-Agent Project Skills
+
+A project skill that only Claude Code can find is half a skill. Codex, Cursor and the rest read the same `SKILL.md` format from a different directory.
+
+Keep one canonical copy and point the others at it:
+
+```
+.agents/skills/<name>/SKILL.md   # canonical, the cross-agent location
+.claude/skills -> ../.agents/skills   # symlink, what Claude Code reads
+AGENTS.md                        # tells agents without a loader to read the skills
+```
+
+Create the link once. It covers every skill in the directory, now and later:
+
+```bash
+mkdir -p .claude
+ln -s ../.agents/skills .claude/skills
+```
+
+Git stores this as a real symlink (mode `120000`), so it survives a clone. Claude Code picks the skills up on the next session start, not the current one.
+
+Agents that have no skill loader will not find `.agents/skills` on their own. Add a Skills section to `AGENTS.md` naming the location, listing each skill and when to use it, and telling the agent to read the matching `SKILL.md` in full before starting that work. This is the only mechanism those agents have.
+
+### Where `npx skills` fits
+
+[`npx skills`](https://github.com/vercel-labs/skills) is a package manager for skills, using GitHub as its registry. It installs to `.agents/skills/` for Codex and `.claude/skills/` for Claude Code, symlinking to a canonical copy by default, so its layout is the one above.
+
+Use it to install someone else's skill, or to publish yours so others can install it:
+
+```bash
+npx skills add <owner>/<repo>/<skill>   # install
+npx skills init <name>                  # scaffold a SKILL.md
+npx skills list                         # what is installed
+```
+
+Do not use it to wire up a skill you are authoring in the same repository. Pointed at its own project it copies rather than symlinks, leaving a duplicate in `.claude/skills/` that drifts from the original. It also writes a `skills-lock.json` and extra agent directories you did not ask for. Create the symlink by hand for skills you own; reach for the CLI when a skill is crossing a repository boundary.
+
 ## YAML Frontmatter
 
 ```yaml
@@ -155,3 +192,5 @@ Before finalizing a skill:
 - [ ] Consistent terminology
 - [ ] Triggering tests pass (obvious + paraphrased requests)
 - [ ] Doesn't trigger on unrelated topics
+- [ ] Project skills: canonical copy in `.agents/skills/`, `.claude/skills` symlink in place
+- [ ] Project skills: listed in `AGENTS.md` for agents with no skill loader
